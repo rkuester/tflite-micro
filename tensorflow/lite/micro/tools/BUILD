@@ -9,6 +9,7 @@ load(
 )
 load("//tensorflow/lite/micro:build_def.bzl", "INCOMPATIBLE_WITH_WINDOWS")
 load("//tensorflow/lite/micro:extra_rules.bzl", "tflm_application_friends")
+load("//tensorflow/lite/micro/tools/notebook:notebook.bzl", "tflm_notebook")
 load("//third_party/flatbuffers:build_defs.bzl", "flatbuffer_cc_library", "flatbuffer_py_library")
 
 package(
@@ -79,6 +80,10 @@ tflm_py_test(
         "//tensorflow/lite/micro/python:schema_py",
         "//third_party/py/numpy",
     ],
+)
+
+tflm_notebook(
+    name = "model_editor_tutorial",
 )
 
 tflm_py_library(
