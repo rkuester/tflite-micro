@@ -164,6 +164,9 @@ print(tflm_interpreter.get_output_details(0))
 For a complete end-to-end example using the Python interpreter for model compression:
 * [MNIST Compression Tutorial](../../tensorflow/lite/micro/compression/tutorial/mnist_compression_tutorial.ipynb)
 
+For building, reading, and editing .tflite models from Python:
+* [Model Editor Tutorial](../../tensorflow/lite/micro/tools/model_editor_tutorial.ipynb)
+
 ### Technical Details
 
 The Python interpreter uses [pybind11](https://github.com/pybind/pybind11) to
