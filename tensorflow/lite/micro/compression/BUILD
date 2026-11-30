@@ -99,7 +99,6 @@ tflm_py_library(
         ":pruning",
         ":spec",
         "//tensorflow/lite/micro/tools:model_editor",
-        "//tensorflow/lite/micro/tools:tflite_flatbuffer_align",
     ],
 )
 
