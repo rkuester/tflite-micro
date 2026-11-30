@@ -516,7 +516,7 @@ def _measure_net_savings(
     )
   if is_output:
     subgraph.outputs = [probe]
-  model_bytes = bytes(model.build())
+  model_bytes = model.build()
   entry = _spec_entry(0, 0, encoding)
   return len(model_bytes) - len(_compress(model_bytes, [entry]))
 

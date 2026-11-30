@@ -749,7 +749,7 @@ class Model:
     self.subgraphs.append(sg)
     return sg
 
-  def build(self) -> bytearray:
+  def build(self) -> bytes:
     """Compile to flatbuffer with automatic bookkeeping."""
     compiler = _ModelCompiler(self)
     return compiler.compile()
@@ -1024,7 +1024,7 @@ class _ModelCompiler:
     self._buffer_map = {}  # Map Buffer object id to index
     self._operator_codes = {}
 
-  def compile(self) -> bytearray:
+  def compile(self) -> bytes:
     """Compile model using backing ModelT, preserving all fields."""
     # Use the backing ModelT directly---this preserves all fields we don't
     # explicitly handle (signature_defs, etc.)
@@ -1066,7 +1066,7 @@ class _ModelCompiler:
     builder = flatbuffers.Builder(4 * 2**20)
     packed = _without_empty_vectors(root).Pack(builder)
     builder.Finish(packed, file_identifier=_TFLITE_FILE_IDENTIFIER)
-    return builder.Output()
+    return bytes(builder.Output())
 
   def _collect_operator_codes(self):
     """Scan all operators and build operator code table."""

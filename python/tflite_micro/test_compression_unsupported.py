@@ -37,7 +37,7 @@ def _inject_compression_metadata(model_data):
   """
   model = model_editor.read(model_data)
   model.metadata["COMPRESSION_METADATA"] = b"\x00"
-  return bytes(model.build())
+  return model.build()
 
 
 class LegacyCompressionDetectionTest(unittest.TestCase):
